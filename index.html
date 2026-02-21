@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Habla con Lucía 👧🇪🇸</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>ルシア 👧🇪🇸 と話す</h1>
+    <p class="subtitle">スペイン語スピーキング練習：ルシアがあなたにしつこく話しかけます</p>
+
+    <!-- ルシア（あなたの線画をそのまま使う／演出はCSS&JS） -->
+    <div class="card">
+      <div class="avatar" id="luciaAvatar">
+        <img id="lucia-face" src="lucia_base.png" alt="Lucía (avatar)" />
+      </div>
+      <div id="lucia-text" class="bubble">¡Hola! Me llamo Lucía. ¿Cómo te llamas?</div>
+    </div>
+
+    <!-- コントロール -->
+    <div class="controls">
+      <button id="startBtn">🎤 話す</button>
+      <button id="stopBtn" disabled>⏹️ 停止</button>
+      <select id="voiceSelect" title="音声（TTS）を選ぶ"></select>
+      <label class="inline"><input type="checkbox" id="autoMode" checked/> 自動で次へ</label>
+    </div>
+
+    <!-- 音声インジケータ＆ライブ文字起こし -->
+    <section class="audio-section">
+      <div class="level-row">
+        <div class="mic-dot" id="micDot" title="録音状態"></div>
+        <canvas id="levelCanvas" width="500" height="30" aria-label="マイク入力レベル"></canvas>
+      </div>
+
+      <div class="stt-row">
+        <label for="sttLang">音声認識言語：</label>
+        <select id="sttLang">
+          <option value="es-ES">スペイン（es-ES）</option>
+          <option value="es-MX">メキシコ（es-MX）</option>
+        </select>
+        <span id="confidenceBadge" class="confidence">conf: –</span>
+      </div>
+
+      <div class="transcript">
+        <div class="transcript-label">ライブ文字起こし</div>
+        <div id="interimText" class="interim"></div>
+        <div id="finalText" class="final"></div>
+      </div>
+
+      <div class="hint small">
+        <strong>ヒント：</strong>公開環境（HTTPS）で一度マイクを許可すると、次回から聞かれにくくなります。
+      </div>
+    </section>
+
+    <!-- Gamify（キーワード・チップ／スコア／コンボ） -->
+    <section class="gamify">
+      <div class="hud">
+        <div id="scoreBadge" class="score-badge" title="スコア">★ 0</div>
+        <div class="combo-wrap" title="コンボ（続けて決めると伸びます）">
+          <div id="comboBar" class="combo-bar"></div>
+        </div>
+      </div>
+      <div class="chips" id="keywordChips" aria-live="polite"></div>
+    </section>
+
+    <!-- 大きな称賛オーバーレイ -->
+    <div id="praiseOverlay" class="praise-overlay" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ログ -->
+    <div class="log">
+      <h2>やり取りログ</h2>
+      <ul id="logList"></ul>
+    </div>
+
+    <!-- 進捗 -->
+    <div class="progress">
+      <h2>学習トピック</h2>
+      <div id="topics"></div>
+    </div>
+  </main>
+
+  <footer>
+    <small>完全無料：ブラウザのみ。音声認識/合成はWeb Speech APIを使用。</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
